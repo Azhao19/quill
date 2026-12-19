@@ -1,0 +1,3 @@
+Theorem (Composition of continuous functions). Let X, Y and Z be topological spaces. Let f : X → Y and g : Y → Z be continuous functions. Then g ∘ f is continuous.
+
+Proof. Let s be an arbitrary open subset of Z. By continuity of g, g⁻¹(s) is open. By continuity of f, f⁻¹(g⁻¹(s)) is open. Since (g ∘ f)⁻¹(s) = f⁻¹(g⁻¹(s)), the inverse image of every open set under g ∘ f is open. Thus g ∘ f is continuous. ∎

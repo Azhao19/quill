@@ -1,0 +1,3 @@
+Theorem (inj_comp). Let α, β and γ be types. Let f : α → β and g : β → γ be injective functions. Then g ∘ f is injective.
+
+Proof. Let x and y be elements of α. Suppose g(f(x)) = g(f(y)). By injectivity of g, f(x) = f(y). By injectivity of f, x = y. ∎

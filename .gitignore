@@ -1,0 +1,17 @@
+# Publish Quill's indexes. The compiled packages are in the GitHub release.
+/.lake/*
+!/.lake/quill/
+/.lake/quill/*
+!/.lake/quill/*.tsv
+/quill-lake-*.tar.zst
+/quill-lake-*.tar.zst.sha256
+
+# Local OCaml build products and editor files
+/render
+*.cmi
+*.cmo
+*.cmx
+*.o
+*.swp
+*.swo
+.DS_Store

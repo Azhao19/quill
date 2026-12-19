@@ -1,0 +1,11 @@
+Theorem (open_preimage_comp). Let X, Y and Z be topological spaces. Let f : X → Y and g : Y → Z be continuous functions. Let U be an open subset of Z. Then (g ∘ f)⁻¹(U) is open.
+
+Proof. Since f and g are continuous, so is g ∘ f. By continuity of g ∘ f, (g ∘ f)⁻¹(U) is open. ∎
+
+Theorem (preimage_inter). Let X and Y be topological spaces. Let f : X → Y be a continuous function. Let U and V be open subsets of Y. Then f⁻¹(U ∩ V) is open.
+
+Proof. The intersection U ∩ V is open because both U and V are open. By continuity of f, f⁻¹(U ∩ V) is open. ∎
+
+Theorem (continuous_surj_comp). Let X, Y and Z be topological spaces. Let f : X → Y and g : Y → Z be continuous surjective functions. Then g ∘ f is continuous and surjective.
+
+Proof. Since f and g are continuous, so is g ∘ f. Since f and g are surjective, so is g ∘ f. Thus g ∘ f has both properties. ∎

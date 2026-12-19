@@ -1,0 +1,3 @@
+Theorem (Compactness of a closed subset). Let X be a compact topological space. Let s be a closed subset of X. Then s is compact.
+
+Proof. By definition, the whole space X is compact. We have s ⊆ X. A closed subset of a compact set is a compact set. Hence s is compact. ∎

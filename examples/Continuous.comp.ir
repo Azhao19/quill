@@ -1,0 +1,13 @@
+(Theorem Continuous.comp
+  (Param X Type)
+  (Param Y Type)
+  (Param Z Type)
+  (Param inst_3 (App (Const TopologicalSpace) (Var X)))
+  (Param inst_4 (App (Const TopologicalSpace) (Var Y)))
+  (Param inst_5 (App (Const TopologicalSpace) (Var Z)))
+  (Param f (Arrow (Var X) (Var Y)))
+  (Param g (Arrow (Var Y) (Var Z)))
+  (Hyp hg (App (App (App (App (App (Const Continuous) (Var Y)) (Var Z)) (Var inst_4)) (Var inst_5)) (Var g)))
+  (Hyp hf (App (App (App (App (App (Const Continuous) (Var X)) (Var Y)) (Var inst_3)) (Var inst_4)) (Var f)))
+  (Goal (App (App (App (App (App (Const Continuous) (Var X)) (Var Z)) (Var inst_3)) (Var inst_5)) (Comp (Var g) (Var f))))
+  (Block (Consider (Const continuous_def) (Var s) (App (Const Set) (Var Z)) (App (App (App (Const IsOpen) (Var Z)) (Var inst_5)) (Var s))) (Infer (Const IsOpen.preimage) (App (App (App (App (App (Const Continuous) (Var Y)) (Var Z)) (Var inst_4)) (Var inst_5)) (Var g)) (App (App (App (Const IsOpen) (Var Z)) (Var inst_5)) (Var s)) (App (App (App (Const IsOpen) (Var Y)) (Var inst_4)) (App (App (App (App (Const Set.preimage) (Var Y)) (Var Z)) (Var g)) (Var s)))) (Infer (Const IsOpen.preimage) (App (App (App (App (App (Const Continuous) (Var X)) (Var Y)) (Var inst_3)) (Var inst_4)) (Var f)) (App (App (App (Const IsOpen) (Var Y)) (Var inst_4)) (App (App (App (App (Const Set.preimage) (Var Y)) (Var Z)) (Var g)) (Var s))) (App (App (App (Const IsOpen) (Var X)) (Var inst_3)) (App (App (App (App (Const Set.preimage) (Var X)) (Var Y)) (Var f)) (App (App (App (App (Const Set.preimage) (Var Y)) (Var Z)) (Var g)) (Var s))))) (Conclude (Const continuous_def) (App (App (App (App (App (Const Continuous) (Var X)) (Var Z)) (Var inst_3)) (Var inst_5)) (Comp (Var g) (Var f))) (App (App (App (Const IsOpen) (Var X)) (Var inst_3)) (App (App (App (App (Const Set.preimage) (Var X)) (Var Y)) (Var f)) (App (App (App (App (Const Set.preimage) (Var Y)) (Var Z)) (Var g)) (Var s)))))))

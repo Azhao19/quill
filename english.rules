@@ -1,0 +1,2 @@
+; Default English vocabulary. TopSpaces includes Sets, so both are available.
+(include "TopSpaces.rules")

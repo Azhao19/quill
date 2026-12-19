@@ -1,0 +1,43 @@
+Theorem (chain). Let A, B, C and D be types. Let u : A → B, v : B → C and w : C → D be injective functions. Then w ∘ v ∘ u is injective.
+
+Proof. Let a and b be elements of A. Suppose w(v(u(a))) = w(v(u(b))). By injectivity of w, v(u(a)) = v(u(b)). By injectivity of v, u(a) = u(b). By injectivity of u, a = b. ∎
+
+Theorem (twice). Let p and q be propositions. Suppose p. Suppose q. Then ((p and q) and (p and q)).
+
+Proof. Combining p and q gives (p and q). Combining (p and q) and (p and q) gives ((p and q) and (p and q)). ∎
+
+Theorem (backwards). Let A be a type. Let x and y be elements of A. Suppose x = y. Then y = x.
+
+Proof. By symmetry of equality, y = x. ∎
+
+Theorem (specialize). Let A and B be types. Let u : A → B be an injective function. Let x and y be elements of A. Suppose u(x) = u(y). Then x = y.
+
+Proof. By injectivity of u, x = y. ∎
+
+Theorem (surj_comp). Let A, B and C be types. Let f : A → B and g : B → C be surjective functions. Then g ∘ f is surjective.
+
+Proof. Let z be an element of C. Since g is surjective, choose y ∈ B with g(y) = z. Since f is surjective, choose x ∈ A with f(x) = y. Then g(f(x)) = g(y) = z. Thus x is a preimage of z under g ∘ f. ∎
+
+Theorem (surj_of_comp). Let A, B and C be types. Let f : A → B and g : B → C be functions. Suppose g ∘ f is surjective. Then g is surjective.
+
+Proof. Let z be an element of C. Since g ∘ f is surjective, choose x ∈ A with g(f(x)) = z. Thus f(x) is a preimage of z under g. ∎
+
+Theorem (surj_of_right_inverse). Let A and B be types. Let f : A → B and g : B → A be functions. Suppose g is a right inverse of f. Then f is surjective.
+
+Proof. Let y be an element of B. Since g is a right inverse of f, f(g(y)) = y. Thus g(y) is a preimage of y under f. ∎
+
+Theorem (inj_of_left_inverse). Let A and B be types. Let f : A → B and g : B → A be functions. Suppose g is a left inverse of f. Then f is injective.
+
+Proof. Let x and y be elements of A. Suppose f(x) = f(y). Since g is a left inverse of f, x = g(f(x)) = g(f(y)) = y. ∎
+
+Theorem (right_inverse_of_surjective). Let A and B be types. Let f : A → B be a surjective function. Let g : B → A be a function. Suppose g is a left inverse of f. Then g is a right inverse of f.
+
+Proof. Let y be an element of B. Since f is surjective, choose x ∈ A with f(x) = y. Since g is a left inverse of f, f(g(y)) = f(g(f(x))) = f(x) = y. ∎
+
+Theorem (inverse_unique). Let A and B be types. Let f : A → B, g : B → A and h : B → A be functions. Let y be an element of B. Suppose g is a left inverse of f. Suppose h is a right inverse of f. Then g(y) = h(y).
+
+Proof. Since h is a right inverse of f and g is a left inverse of f, g(y) = g(f(h(y))) = h(y). ∎
+
+Theorem (left_inverse_comp). Let A, B and C be types. Let f : A → B, g : B → C, u : B → A and v : C → B be functions. Suppose u is a left inverse of f. Suppose v is a left inverse of g. Then u ∘ v is a left inverse of g ∘ f.
+
+Proof. Let x be an element of A. Since v is a left inverse of g and u is a left inverse of f, u(v(g(f(x)))) = u(f(x)) = x. ∎

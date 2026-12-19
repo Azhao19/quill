@@ -1,0 +1,3 @@
+; Include this file alongside english.rules to handle the theorem "backwards".
+(sentence (Infer (Const Eq.symm) (Eq ?x ?y) (Eq ?y ?x))
+          "By symmetry of equality, {y} = {x}.")

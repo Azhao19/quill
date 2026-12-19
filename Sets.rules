@@ -1,0 +1,114 @@
+; Sets, functions and shared mathematical English.
+; Each rule is a parenthesized tree. ?name captures a subtree.
+; Repeating ?name requires the *same* subtree. Order matters within a family.
+
+; Recognize ∀ x y : A, f x = f y → x = y, even if the predicate was renamed.
+(rewrite (All ?x ?A (All ?y ?A
+            (Arrow (Eq (App ?f ?x) (App ?f ?y)) (Eq ?x ?y))))
+         (Inj ?f))
+; Recognize the whole predicate before reducing its existential body.
+(rewrite (All ?y ?B (Exists ?x ?A (Eq (App ?f ?x) ?y))) (Surj ?f))
+(rewrite (Exists ?x ?A (Eq (App ?f ?x) ?y)) (Preimage ?f ?y))
+
+; The first argument is the proposed inverse. Its position in the
+; identity determines which side it inverts, even for endofunctions.
+(rewrite (Relation ?g ?f (All ?x ?A (Eq (App ?g (App ?f ?x)) ?x))) (LeftInv ?g ?f))
+(rewrite (Relation ?g ?f (All ?y ?B (Eq (App ?f (App ?g ?y)) ?y))) (RightInv ?g ?f))
+(rewrite (Relation ?g ?f ?body) ?body)
+(rewrite (All ?x ?A (Eq (App ?g (App ?f ?x)) ?x)) (LeftInv ?g ?f))
+
+; Expand composition only when applied to an argument.
+(rewrite (App (Comp ?g ?f) ?x) (App ?g (App ?f ?x)))
+
+; A set in X is a subset of X. Distinguish a set-valued inverse image
+; from the assertion Preimage that a single point has a preimage.
+(rewrite (App (Const Set) ?X) (Set ?X))
+(rewrite (App (Const id) ?X) (Id ?X))
+(rewrite (App (Const Set.univ) ?X) (Univ ?X))
+(rewrite (App (App (Const Set.sUnion) ?X) ?S) (Union ?S))
+(rewrite (App (App (App (App (App (Const Membership.mem) ?X) (Set ?X))
+                              (App (Const Set.instMembership) ?X)) ?S) ?x)
+         (Member ?x ?S))
+(rewrite (App (App (App (App (Const Set.preimage) ?X) ?Y) ?f) ?U)
+         (InvImage ?f ?U))
+(rewrite (App (App (App (App (Const Inter.inter) (Set ?X))
+                         (App (Const Set.instInter) ?X)) ?U) ?V)
+         (Inter ?U ?V))
+
+; noun PATTERN SINGULAR PLURAL OPTIONAL-SIGNATURE OPTIONAL-ACCESSORY
+(noun Type          "type"        "types"        ""          "")
+(noun Prop          "proposition" "propositions" ""          "")
+(noun (Arrow ?a ?b) "function"    "functions"    "{a} → {b}" "")
+(noun (Var ?a)      "element"     "elements"     ""          "of {a}")
+(noun (Set (Set ?X)) "family"     "families"     ""          "of subsets of {X}")
+(noun (Set ?X)      "subset"      "subsets"      ""          "of {X}")
+
+; adjective HYPOTHESIS-PATTERN SUBJECT WORD
+(adjective (Inj ?f) ?f "injective")
+(adjective (Surj ?f) ?f "surjective")
+
+; math PATTERN TEMPLATE
+(math (Var ?v)      "{v}")
+(math (Comp ?g ?f)  "{g} ∘ {f}")
+(math (Id ?X)       "id_{X}")
+(math (Set ?X)      "𝒫({X})")
+(math (Univ ?X)     "{X}")
+(math (Union ?S)    "⋃{S}")
+(math (Member ?x ?S) "{x} ∈ {S}")
+(math (Inter ?U ?V) "{U} ∩ {V}")
+(math (InvImage (Comp ?g ?f) ?U) "({g} ∘ {f})⁻¹({U})")
+(math (InvImage ?f ?U) "{f}⁻¹({U})")
+(math (App ?f ?x)   "{f}({x})")
+(math (Eq ?x ?y)    "{x} = {y}")
+(math (Chain ?x ?rest) "{x} = {rest}")
+(math (Inj ?f)      "{f} is injective")
+(math (Surj ?f)     "{f} is surjective")
+(math (Preimage ?f ?y) "{y} has a preimage under {f}")
+(math (LeftInv ?g ?f)  "{g} is a left inverse of {f}")
+(math (RightInv ?g ?f) "{g} is a right inverse of {f}")
+(math (And ?p ?q)   "({p} and {q})")
+(math (Arrow ?a ?b) "({a} → {b})")
+
+; sentence PATTERN TEMPLATE
+; An inference contains the applied fact, its proof premises and its conclusion.
+(sentence (Goal ?p)   "Then {p}.")
+(sentence (Assume ?p) "Suppose {p}.")
+(sentence (Given ?p)  "We already have {p} by assumption.")
+(sentence (BySubstitution ?p) "By substitution, {p}.")
+(sentence (Infer (Const rfl) (Eq ?s ?s))
+          "The two sides agree by definition.")
+(sentence (Infer (Inj ?f) (Eq (App ?f ?x) (App ?f ?y)) (Eq ?x ?y))
+          "By injectivity of {f}, {x} = {y}.")
+(sentence (Infer (Const And.intro) ?p ?q (And ?p ?q))
+          "Combining {p} and {q} gives ({p} and {q}).")
+(sentence (Infer (Const Function.Surjective.comp) (Surj ?g) (Surj ?f) (Surj ?c))
+          "Since {f} and {g} are surjective, so is {c}.")
+(sentence (Infer (Const Function.Injective.comp) (Inj ?g) (Inj ?f) (Inj ?c))
+          "Since {f} and {g} are injective, so is {c}.")
+
+; Choosing a preimage introduces a local name. Exhibiting one may use
+; an arbitrary expression, such as g(y), as the witness.
+(sentence (Choose (Surj ?f) ?x ?A (Eq ?lhs ?y))
+          "Since {f} is surjective, choose {x} ∈ {A} with {lhs} = {y}.")
+(sentence (Choose (Preimage ?f ?y) ?x ?A (Eq ?lhs ?y))
+          "Choose {x} ∈ {A} with {lhs} = {y}.")
+(sentence (Witness ?x (Preimage ?f ?y))
+          "Thus {x} is a preimage of {y} under {f}.")
+(sentence (Infer (Surj ?f) (Preimage ?f ?y))
+          "By surjectivity of {f}, {y} has a preimage under {f}.")
+(sentence (Infer (LeftInv ?g ?f) (Eq ?lhs ?x))
+          "Since {g} is a left inverse of {f}, {lhs} = {x}.")
+(sentence (Infer (RightInv ?g ?f) (Eq ?lhs ?y))
+          "Since {g} is a right inverse of {f}, {lhs} = {y}.")
+(sentence (Infer (Const congrArg) (Eq ?a ?b) (Eq (App ?f ?a) (App ?f ?b)))
+          "Applying {f} to both sides gives {f}({a}) = {f}({b}).")
+
+; Reasons within an equality chain. An empty template leaves the
+; elementary step visible in the equation without a separate citation.
+(reason (Given (Eq ?x ?y)) "")
+(reason (Infer (Const Eq.symm) (Eq ?x ?y) (Eq ?y ?x)) "")
+(reason (Infer (Const congrArg) (Eq ?x ?y) (Eq ?lhs ?rhs)) "")
+(reason (Infer (LeftInv ?g ?f) (Eq ?lhs ?x)) "{g} is a left inverse of {f}")
+(reason (Infer (RightInv ?g ?f) (Eq ?lhs ?y)) "{g} is a right inverse of {f}")
+(sentence (Calculation ?chain) "Then {chain}.")
+(sentence (Calculation ?chain ?why) "Since {why}, {chain}.")

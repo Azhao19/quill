@@ -1,0 +1,56 @@
+; Topological spaces. The whole rule set is available when rendering a
+; capture, so functions, sets and inverse images use the notation in Sets.
+
+; Read [TopologicalSpace X] as a refinement of the introduction of X.
+(structure (App (Const TopologicalSpace) ?X) ?X Space)
+(noun Space "topological space" "topological spaces" "" "")
+
+; Both the wrapper and the projection occur in checked Mathlib proofs.
+(rewrite (App (App (App (Const IsOpen) ?X) ?t) ?U) (Open ?U))
+(rewrite (App (App (App (Const TopologicalSpace.IsOpen) ?X) ?t) ?U) (Open ?U))
+(rewrite (App (App (App (App (App (Const Continuous) ?X) ?Y) ?tx) ?ty) ?f)
+         (Continuous ?f))
+(rewrite (All ?U (Set ?X) (Arrow (Member ?U ?S) (Open ?U))) (AllOpen ?S))
+(adjective (Continuous ?f) ?f "continuous")
+(adjective (Open ?U) ?U "open")
+(math (Continuous (Id ?X)) "the identity map on {X} is continuous")
+(math (Continuous ?f) "{f} is continuous")
+(math (Open ?U) "{U} is open")
+(math (AllOpen ?S) "every member of {S} is open")
+; A more specific reading than the general conjunction in Sets.
+(math (And (Continuous ?f) (Surj ?f)) "{f} is continuous and surjective")
+(sentence (Infer (Const And.intro) (Continuous ?f) (Surj ?f)
+                 (And (Continuous ?f) (Surj ?f)))
+          "Thus {f} has both properties.")
+
+; An application of a named lemma and a proof via its underlying projection
+; can express the same deduction.
+(rewrite (Const Continuous.isOpen_preimage) (Const IsOpen.preimage))
+(rewrite (Const TopologicalSpace.isOpen_inter) (Const IsOpen.inter))
+(rewrite (Const TopologicalSpace.isOpen_sUnion) (Const isOpen_sUnion))
+(sentence (Infer (Const IsOpen.preimage) (Continuous ?f) (Open ?U) (Open ?P))
+          "By continuity of {f}, {P} is open.")
+(sentence (Infer (Const Continuous.comp) (Continuous ?g) (Continuous ?f) (Continuous ?c))
+          "Since {f} and {g} are continuous, so is {c}.")
+(sentence (Infer (Const IsOpen.inter) (Open ?U) (Open ?V) (Open ?W))
+          "The intersection {W} is open because both {U} and {V} are open.")
+(sentence (Infer (Const TopologicalSpace.isOpen_univ) (Open (Univ ?X)))
+          "The whole space {X} is open by definition.")
+(sentence (Infer (Const isOpen_sUnion) (AllOpen ?S) (Open ?U))
+          "By the union axiom for a topology, {U} is open.")
+
+; Proving continuity by the open-set criterion. The last rule only applies
+; when the two inverse images occur in the correct order for the composite.
+(sentence (Consider (Const continuous_def) ?U (Set ?Z) (Open ?U))
+          "Let {U} be an arbitrary open subset of {Z}.")
+(sentence (Conclude (Const continuous_def) (Continuous (Id ?X)) (Open ?U))
+          "The inverse image of {U} under the identity map is {U} itself. Thus the identity map is continuous.")
+(rewrite (Conclude (Const continuous_def) (Continuous (Comp ?g ?f))
+                   (Open (InvImage ?f (InvImage ?g ?U))))
+         (ContinuousByPreimage (Comp ?g ?f)
+            (InvImage (Comp ?g ?f) ?U) (InvImage ?f (InvImage ?g ?U))))
+(sentence (ContinuousByPreimage ?c ?pre ?nested)
+          "Since {pre} = {nested}, the inverse image of every open set under {c} is open. Thus {c} is continuous.")
+
+; Put domain-specific rules first, then fall back to shared vocabulary.
+(include "Sets.rules")
